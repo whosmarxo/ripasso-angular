@@ -1,1 +1,16 @@
-<p>esercizi works!</p>
+<h1>Primo esercizio</h1>
+
+<p>{{numero}}</p>
+<button (click)="incrementa()">Incrementa</button>
+<button (click)="decrementa()">Decrementa</button>
+<button (click)="reset()">Resetta</button>
+
+<h2>Secondo esercizio</h2>
+<h4>Array di animali:</h4>
+@for(animale of animali; track animale) {
+    <ul>
+        <li>{{animale}}</li>
+    </ul>
+}
+
+<input type="text" #animale>  <button (click)="aggiungiAnimale(animale)">Aggiungi</button>
