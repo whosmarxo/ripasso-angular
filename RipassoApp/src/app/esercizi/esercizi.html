@@ -5,12 +5,99 @@
 <button (click)="decrementa()">Decrementa</button>
 <button (click)="reset()">Resetta</button>
 
-<h2>Secondo esercizio</h2>
+<h1>Secondo esercizio</h1>   
 <h4>Array di animali:</h4>
 @for(animale of animali; track animale) {
     <ul>
         <li>{{animale}}</li>
     </ul>
 }
+@empty{
+    <p>Nessun animale nell'array</p>
+}
 
-<input type="text" #animale>  <button (click)="aggiungiAnimale(animale)">Aggiungi</button>
+<input [(ngModel)]="animale" type="text" placeholder="Inserisci un animale" >  <button (click)="aggiungiAnimale(animale)">Aggiungi</button>
+
+
+<h1>Terzo esercizio</h1>
+<img [src]="foto" [style.visibility]="visibilita" width="300px" height="250px">
+
+<p>
+    <button (click)="visualizza()">Visualizza</button>
+    <button (click)="nascondi()">Nascondi</button>
+</p>
+
+
+<h1>Quarto esercizio</h1>
+@for (prodotto of prodotti(); track prodotto) {
+    <ul>
+        <li>{{prodotto}}</li>
+    </ul>
+    
+}
+
+<p>Quantita: {{quantita()}}</p>
+<input type="text" placeholder="Prodotto" #prodotto><button (click)="aggiungiProdotto(prodotto)">Aggiungi</button>
+<button (click)="resetta()">Resetta la lista</button>
+
+<h1>Quinto esercizio</h1>
+<input type="number" placeholder="ID" #id>
+<input type="string" placeholder="Titolo" #titolo>
+<input type="string" placeholder="Autore" #autore>
+<input type="number" placeholder="Anno" #anno>
+
+<button (click)="aggiungiLibro(id, titolo, autore, anno)">Aggiungi</button>
+
+<button (click)="pari()">Visualizza Pari</button>
+<button (click)="dispari()">Visualizza Dispari</button>
+<button (click)="tutti()">Visualizza Tutti</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Titolo</th>
+                <th>Autore</th>
+                <th>Anno</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (libro of libri(); track libro) {
+                @switch(visualizzazione) {
+                    @case(tipoVisualizzazione.TUTTI){
+                        <tr>
+                            <td>{{libro.Id}}</td>
+                            <td>{{libro.Titolo}}</td>
+                            <td>{{libro.Autore}}</td>
+                            <td>{{libro.Anno}}</td>
+                        </tr>
+                    }
+                    @case (tipoVisualizzazione.PARI) {
+                        @if (libro.isPari()) {
+                            <tr>
+                                <td>{{libro.Id}}</td>
+                                <td>{{libro.Titolo}}</td>
+                                <td>{{libro.Autore}}</td>
+                                <td>{{libro.Anno}}</td>
+                            </tr>
+                        }
+                    }
+                    @case (tipoVisualizzazione.DISPARI) {
+                        @if (!libro.isPari()) {
+                            <tr>
+                                <td>{{libro.Id}}</td>
+                                <td>{{libro.Titolo}}</td>
+                                <td>{{libro.Autore}}</td>
+                                <td>{{libro.Anno}}</td>
+                            </tr>
+                        }
+                    }
+                    
+                }
+            }
+        </tbody>
+    </table>
+
+
+<p>Numero Libri: {{nLibri()}}</p>
+
